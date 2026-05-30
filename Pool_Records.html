@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pool Records — 5200 NE 127th Way</title>
+<style>
+  :root {
+    --blue-dark:  #023E7D;
+    --blue-mid:   #0077B6;
+    --blue-light: #00B4D8;
+    --teal:       #48CAE4;
+    --pale:       #ADE8F4;
+    --bg:         #F0F8FF;
+    --white:      #FFFFFF;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --radius: 10px;
+    --green: #2ecc71;
+    --yellow: #f39c12;
+    --red: #e74c3c;
+    --gray: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+         background: var(--bg); color: #1a2744; font-size: 15px; }
+
+  /* ── HEADER ── */
+  header { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+           color: white; padding: 24px 32px; display: flex; align-items: center; gap: 20px; }
+  .header-icon { font-size: 2.4rem; }
+  header h1 { font-size: 1.6rem; font-weight: 700; }
+  header p  { opacity: 0.8; font-size: 0.9rem; margin-top: 3px; }
+  .header-meta { margin-left: auto; text-align: right; font-size: 0.82rem; opacity: 0.75; }
+
+  /* ── NAV TABS ── */
+  nav { background: var(--blue-dark); display: flex; overflow-x: auto; }
+  nav button {
+    background: none; border: none; color: rgba(255,255,255,0.65);
+    padding: 14px 22px; font-size: 0.88rem; font-weight: 500; cursor: pointer;
+    white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.2s;
+  }
+  nav button:hover { color: white; background: rgba(255,255,255,0.07); }
+  nav button.active { color: white; border-bottom-color: var(--teal); }
+
+  /* ── CONTENT ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── CARDS ── */
+  .card { background: white; border-radius: var(--radius); box-shadow: var(--card-shadow);
+          padding: 22px 24px; margin-bottom: 20px; }
+  .card h2 { font-size: 1.05rem; font-weight: 700; color: var(--blue-dark);
+             margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--pale); }
+  .card h3 { font-size: 0.95rem; font-weight: 600; color: var(--blue-mid); margin: 14px 0 8px; }
+
+  /* ── STAT GRID ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: white; border-radius: var(--radius); box-shadow: var(--card-shadow);
+               padding: 18px 20px; border-top: 4px solid var(--blue-light); }
+  .stat-card .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;
+                      color: var(--gray); margin-bottom: 6px; }
+  .stat-card .value { font-size: 1.5rem; font-weight: 700; color: var(--blue-dark); }
+  .stat-card .sub   { font-size: 0.78rem; color: var(--gray); margin-top: 3px; }
+
+  /* ── STATUS BADGE ── */
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+  .badge-green  { background: #d4edda; color: #155724; }
+  .badge-yellow { background: #fff3cd; color: #856404; }
+  .badge-red    { background: #f8d7da; color: #721c24; }
+  .badge-gray   { background: #e2e8f0; color: #4a5568; }
+  .badge-blue   { background: #dbeafe; color: #1e40af; }
+
+  /* ── EQUIPMENT GRID ── */
+  .eq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .eq-card { background: white; border-radius: var(--radius); box-shadow: var(--card-shadow);
+             padding: 20px; border-left: 5px solid var(--blue-light); }
+  .eq-card .eq-title { font-weight: 700; font-size: 1rem; color: var(--blue-dark); margin-bottom: 4px; }
+  .eq-card .eq-model { font-size: 0.82rem; color: var(--gray); margin-bottom: 12px; }
+  .eq-card table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .eq-card table td { padding: 4px 6px; }
+  .eq-card table td:first-child { color: var(--gray); width: 44%; }
+  .eq-card table td:last-child  { font-weight: 500; }
+
+  /* ── MAINTENANCE LOG TABLE ── */
+  .toolbar { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+  .toolbar input { flex: 1; min-width: 200px; padding: 8px 14px; border: 1px solid #d1d5db;
+                   border-radius: 6px; font-size: 0.88rem; outline: none; }
+  .toolbar input:focus { border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(0,180,216,0.15); }
+  .toolbar select { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 6px;
+                    font-size: 0.88rem; background: white; cursor: pointer; }
+  .log-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .log-table thead { background: var(--blue-dark); color: white; }
+  .log-table th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 0.8rem;
+                  text-transform: uppercase; letter-spacing: 0.04em; }
+  .log-table tbody tr { border-bottom: 1px solid #f1f5f9; transition: background 0.15s; }
+  .log-table tbody tr:hover { background: #f8faff; }
+  .log-table td { padding: 10px 14px; vertical-align: top; }
+  .log-table td.date { white-space: nowrap; color: var(--gray); font-size: 0.8rem; }
+  .log-table td.cost { white-space: nowrap; font-weight: 600; color: var(--blue-dark); }
+  .log-table td.desc { line-height: 1.5; }
+  .log-table td.desc small { display: block; color: var(--gray); font-size: 0.78rem; margin-top: 2px; }
+  .no-results { text-align: center; padding: 40px; color: var(--gray); }
+
+  /* ── EXPENSE SECTION ── */
+  .expense-year { margin-bottom: 28px; }
+  .expense-year h3 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 12px;
+                     display: flex; align-items: center; gap: 10px; }
+  .year-total { margin-left: auto; font-size: 1rem; font-weight: 700; color: var(--blue-mid); }
+  .exp-row { display: flex; justify-content: space-between; align-items: flex-start;
+             padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem; }
+  .exp-row:last-child { border-bottom: none; }
+  .exp-row .exp-name { flex: 1; }
+  .exp-row .exp-name small { display: block; color: var(--gray); font-size: 0.78rem; }
+  .exp-row .exp-amt  { font-weight: 600; color: var(--blue-dark); white-space: nowrap; padding-left: 16px; }
+  .exp-row .exp-amt.free { color: var(--green); }
+  .grand-total { background: var(--blue-dark); color: white; border-radius: var(--radius);
+                 padding: 16px 22px; display: flex; justify-content: space-between;
+                 font-weight: 700; font-size: 1.1rem; margin-top: 10px; }
+
+  /* ── PUMP SCHEDULE ── */
+  .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .sched-slot { border: 2px solid var(--pale); border-radius: var(--radius); padding: 16px 18px; }
+  .sched-slot.active-slot { border-color: var(--blue-light); background: #f0fbff; }
+  .sched-slot .slot-num  { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em;
+                            color: var(--gray); margin-bottom: 8px; }
+  .sched-slot .slot-rpm  { font-size: 2rem; font-weight: 800; color: var(--blue-dark); line-height: 1; }
+  .sched-slot .slot-unit { font-size: 0.75rem; color: var(--gray); margin-bottom: 8px; }
+  .sched-slot .slot-detail { font-size: 0.82rem; color: #374151; margin-top: 6px; }
+  .sched-slot .slot-detail span { display: block; margin-bottom: 2px; }
+  .rpm-tag { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 12px;
+             margin-top: 8px; font-weight: 600; }
+  .rpm-ok   { background: #d4edda; color: #155724; }
+  .rpm-warn { background: #fff3cd; color: #856404; }
+  .rpm-low  { background: #f8d7da; color: #721c24; }
+
+  /* ── ROUTINE CARDS ── */
+  .routine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .routine-card { background: white; border-radius: var(--radius); box-shadow: var(--card-shadow); padding: 20px; }
+  .routine-card .r-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .routine-card .r-icon { font-size: 1.5rem; }
+  .routine-card .r-title { font-weight: 700; color: var(--blue-dark); font-size: 0.98rem; }
+  .routine-card .r-freq  { font-size: 0.75rem; color: var(--gray); }
+  .routine-card ul { list-style: none; }
+  .routine-card ul li { padding: 5px 0; border-bottom: 1px solid #f8faff; font-size: 0.85rem;
+                         display: flex; align-items: flex-start; gap: 8px; line-height: 1.45; }
+  .routine-card ul li:last-child { border-bottom: none; }
+  .routine-card ul li::before { content: "✓"; color: var(--blue-light); font-weight: 700;
+                                  flex-shrink: 0; margin-top: 1px; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
+                       width: 2px; background: var(--pale); }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-item::before { content: ''; position: absolute; left: -20px; top: 6px; width: 10px; height: 10px;
+                      border-radius: 50%; background: var(--blue-light); border: 2px solid white;
+                      box-shadow: 0 0 0 2px var(--blue-light); }
+  .tl-item .tl-date { font-size: 0.75rem; color: var(--gray); margin-bottom: 2px; }
+  .tl-item .tl-desc { font-size: 0.88rem; font-weight: 500; }
+  .tl-item .tl-sub  { font-size: 0.78rem; color: var(--gray); }
+
+  /* ── NOTES BOX ── */
+  .note-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px;
+              padding: 14px 16px; font-size: 0.84rem; line-height: 1.6; margin-bottom: 16px; }
+  .note-box strong { color: #92400e; }
+
+  /* ── TWO-COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── PART NUMBER ── */
+  .pn { font-family: 'Courier New', monospace; background: #f1f5f9; padding: 1px 6px;
+        border-radius: 4px; font-size: 0.82rem; }
+  a { color: var(--blue-mid); }
+
+  .section-title { font-size: 1.15rem; font-weight: 700; color: var(--blue-dark);
+                   margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 2px; background: var(--pale); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: var(--pale); border-radius: 3px; }
+
+  /* ── WATER TESTS TAB ── */
+  .wt-test-block { margin-bottom: 32px; }
+  .wt-header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+               background: white; border-radius: var(--radius); box-shadow: var(--card-shadow);
+               padding: 18px 22px; margin-bottom: 16px; }
+  .wt-date { font-size: 1.15rem; font-weight: 700; color: var(--blue-dark); }
+  .wt-meta { font-size: 0.82rem; color: var(--gray); }
+  .wt-overall { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .wt-overall-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray); }
+  .wt-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .wt-dot-red    { background: #e74c3c; }
+  .wt-dot-yellow { background: #f39c12; }
+  .wt-dot-green  { background: #2ecc71; }
+  .wt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .wt-param { background: white; border-radius: 8px; box-shadow: var(--card-shadow);
+              padding: 14px 16px; border-left: 4px solid #ccc; }
+  .wt-param.green  { border-left-color: #2ecc71; }
+  .wt-param.yellow { border-left-color: #f39c12; }
+  .wt-param.red    { border-left-color: #e74c3c; }
+  .wt-param-name   { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
+                     color: var(--gray); margin-bottom: 6px; }
+  .wt-param-value  { font-size: 1.4rem; font-weight: 800; line-height: 1; }
+  .wt-param.green  .wt-param-value { color: #1a8a46; }
+  .wt-param.yellow .wt-param-value { color: #b8700c; }
+  .wt-param.red    .wt-param-value { color: #c0392b; }
+  .wt-param-unit   { font-size: 0.72rem; font-weight: 400; color: var(--gray); margin-left: 2px; }
+  .wt-param-ideal  { font-size: 0.75rem; color: var(--gray); margin-top: 5px; }
+  .wt-param-note   { font-size: 0.72rem; font-style: italic; margin-top: 4px; }
+  .wt-param.green  .wt-param-note { color: #1a8a46; }
+  .wt-param.yellow .wt-param-note { color: #b8700c; }
+  .wt-param.red    .wt-param-note { color: #c0392b; }
+  .wt-notes-card   { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px;
+                     padding: 14px 16px; font-size: 0.85rem; line-height: 1.6; margin-top: 14px; }
+  .wt-notes-card strong { color: #92400e; display: block; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">🏊</div>
+  <div>
+    <h1>Pool Records &amp; Maintenance</h1>
+    <p>5200 NE 127th Way · Vancouver, WA 98686</p>
+  </div>
+  <div class="header-meta">
+    18 × 40 ft · ~32,400 gal · Saltwater<br>
+    Built ~2005 · Remodeled 2017 · Last updated May 2026
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('overview')">📊 Overview</button>
+  <button onclick="showTab('equipment')">🔧 Equipment</button>
+  <button onclick="showTab('log')">📋 Maintenance Log</button>
+  <button onclick="showTab('expenses')">💰 Expenses</button>
+  <button onclick="showTab('settings')">⚙️ Settings</button>
+  <button onclick="showTab('routines')">📅 Routines</button>
+  <button onclick="showTab('kb')">📖 Knowledge Base</button>
+  <button onclick="showTab('watertests')">🧪 Water Tests</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 1: OVERVIEW
+════════════════════════════════════════════════════ -->
+<div id="tab-overview" class="tab-pane active">
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="label">Pool Volume</div>
+      <div class="value">32,400</div>
+      <div class="sub">gallons · 18 × 40 ft</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#2ecc71">
+      <div class="label">Heater Status</div>
+      <div class="value" style="color:#155724;font-size:1.1rem">✅ Fixed</div>
+      <div class="sub">Control board replaced 2026</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#f39c12">
+      <div class="label">Salt Level</div>
+      <div class="value" style="font-size:1.1rem">High ⚠️</div>
+      <div class="sub">Dilute — was ~2× target</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#00B4D8">
+      <div class="label">Target Temp</div>
+      <div class="value">87°F</div>
+      <div class="sub">by 3:30 PM on swim days</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#9b59b6">
+      <div class="label">Total Invested</div>
+      <div class="value" style="font-size:1.1rem">$52,961+</div>
+      <div class="sub">2017–2026 confirmed · 2026 parts TBD</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#e74c3c">
+      <div class="label">Subpanel</div>
+      <div class="value" style="font-size:1rem;color:#721c24">Rusty ⚠️</div>
+      <div class="sub">Monitor — consider upgrade</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>Equipment Health</h2>
+      <table style="width:100%;font-size:0.88rem;border-collapse:collapse">
+        <tr style="border-bottom:1px solid #f1f5f9">
+          <td style="padding:8px 0">Pump (SuperFlo VS)</td>
+          <td><span class="badge badge-green">Running</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f1f5f9">
+          <td style="padding:8px 0">Heater (Max-E-Therm 333)</td>
+          <td><span class="badge badge-green">Operational</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f1f5f9">
+          <td style="padding:8px 0">Salt Cell (IntelliChlor IC40)</td>
+          <td><span class="badge badge-yellow">High Salt</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f1f5f9">
+          <td style="padding:8px 0">Sand Filter (T-300BP-2)</td>
+          <td><span class="badge badge-green">Operational</span></td>
+        </tr>
+        <tr style="border-bottom:1px solid #f1f5f9">
+          <td style="padding:8px 0">Auto Cover (Cover Care)</td>
+          <td><span class="badge badge-green">Replaced Jul 2025</span></td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0">Pool Subpanel</td>
+          <td><span class="badge badge-yellow">Surface Rust</span></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Recent Activity</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">May/Jun 2026</div>
+          <div class="tl-desc">🔧 Control board replaced — heater fixed</div>
+          <div class="tl-sub">Pentair 42002-0007S · Board was dead after transformer replacement</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">May 2026</div>
+          <div class="tl-desc">🔌 Transformer replaced (Pentair 42001-0107)</div>
+          <div class="tl-sub">40VA replacement · spliced to original harness · 25VAC confirmed</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Jul 7–8, 2025</div>
+          <div class="tl-desc">🏊 Auto cover replaced by Cover Care</div>
+          <div class="tl-sub">18'1" × 43' Navy Blue · $4,370.61 paid in full</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Jul 21, 2025</div>
+          <div class="tl-desc">🌡️ Thermistor replaced — fixed false 126°F reading</div>
+          <div class="tl-sub">Pentair 42001-0053S · also ordered high-limit switch</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Aug 12, 2024</div>
+          <div class="tl-desc">💧 New variable-speed pump installed</div>
+          <div class="tl-sub">Pentair SuperFlo VS 2.2HP · Brett's Pool Service · $2,100</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Mar 2024</div>
+          <div class="tl-desc">🧪 Saltwater system installed</div>
+          <div class="tl-sub">Pentair IntelliChlor IC40 · Neptune Swimming Pool Co. · $2,704.97</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">~2023</div>
+          <div class="tl-desc">⚗️ Filter media replaced — sand → glass media</div>
+          <div class="tl-sub">Sta-Rite T-300BP-2 · 600 lb capacity · glass media upgrade</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">May 2017</div>
+          <div class="tl-desc">🏗️ Major pool remodel — Neptune Swimming Pool Co.</div>
+          <div class="tl-sub">Replaster · Casablanca Deco waterline tile · Ivory Travertine coping · 4 turtle mosaics · new electric auto cover · $43,267.40</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">~2005</div>
+          <div class="tl-desc">🏊 Pool originally constructed</div>
+          <div class="tl-sub">18 × 40 ft in-ground · original heater, hydraulic auto cover system</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>⚠️ Open Items:</strong> (1) Salt concentration remains elevated — continue dilution via backwashing and fresh water addition until IC40 reads normal range (~3,200 ppm). (2) Pool subpanel has visible surface rust/corrosion — consider having an electrician evaluate. (3) Determine exact minimum RPM for heater activation by testing under load.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 2: EQUIPMENT
+════════════════════════════════════════════════════ -->
+<div id="tab-equipment" class="tab-pane">
+
+  <p class="section-title">Equipment Inventory</p>
+
+  <div class="eq-grid">
+
+    <div class="eq-card" style="border-left-color:#e74c3c">
+      <div class="eq-title">🔥 Gas Heater</div>
+      <div class="eq-model">Sta-Rite Max-E-Therm 333 &nbsp; <span class="badge badge-green">Operational</span></div>
+      <table>
+        <tr><td>Model</td><td><span class="pn">SR333NA</span></td></tr>
+        <tr><td>Input BTU</td><td>333,000 BTU/hr</td></tr>
+        <tr><td>Efficiency</td><td>97.6% (label confirmed)</td></tr>
+        <tr><td>Fuel</td><td>Natural gas</td></tr>
+        <tr><td>Est. Install</td><td>~2005</td></tr>
+        <tr><td>Status</td><td>Operational — control board replaced 2026</td></tr>
+      </table>
+      <h3>Known Parts / History</h3>
+      <table>
+        <tr><td>Thermistor</td><td><span class="pn">42001-0053S</span> — replaced Jul 2025</td></tr>
+        <tr><td>High-Limit Switch</td><td><span class="pn">42001-0063S</span> — installed Jul 2025</td></tr>
+        <tr><td>Transformer</td><td><span class="pn">42001-0107</span> — replaced May 2026 (40VA)</td></tr>
+        <tr><td>Control Board</td><td><span class="pn">42002-0007S</span> — replaced May/Jun 2026 ✅</td></tr>
+        <tr><td>Fuse</td><td>Glass cartridge, 250V (5A slow-blow est.)</td></tr>
+      </table>
+    </div>
+
+    <div class="eq-card" style="border-left-color:#0077B6">
+      <div class="eq-title">💧 Variable Speed Pump</div>
+      <div class="eq-model">Pentair SuperFlo VS 2.2HP &nbsp; <span class="badge badge-green">Operational</span></div>
+      <table>
+        <tr><td>Model</td><td><span class="pn">356289</span></td></tr>
+        <tr><td>HP</td><td>2.2 HP</td></tr>
+        <tr><td>Type</td><td>Variable speed, 3 schedule slots</td></tr>
+        <tr><td>Installed</td><td>Aug 12, 2024</td></tr>
+        <tr><td>Installer</td><td>Brett's Pool Service</td></tr>
+        <tr><td>Invoice</td><td>#1181 · $2,100.00</td></tr>
+      </table>
+      <h3>Current Schedule</h3>
+      <table>
+        <tr><td>Slot 1</td><td>6:00 AM · 3000 RPM · 8 hrs (~885W)</td></tr>
+        <tr><td>Slot 2</td><td>2:00 PM · 1400 RPM · 2 hrs</td></tr>
+        <tr><td>Slot 3</td><td>4:00 PM · 885 RPM · 14 hrs</td></tr>
+      </table>
+    </div>
+
+    <div class="eq-card" style="border-left-color:#2ecc71">
+      <div class="eq-title">🧪 Salt Chlorine Generator</div>
+      <div class="eq-model">Pentair IntelliChlor IC40 &nbsp; <span class="badge badge-yellow">High Salt — Dilute</span></div>
+      <table>
+        <tr><td>Model</td><td>IC40</td></tr>
+        <tr><td>Target Salt</td><td>3,200 ppm</td></tr>
+        <tr><td>Reported Level</td><td>~2× target (service co. report)</td></tr>
+        <tr><td>Installed</td><td>March 2024</td></tr>
+        <tr><td>Installer</td><td>Neptune Swimming Pool Co.</td></tr>
+        <tr><td>Total Cost</td><td>$2,704.97</td></tr>
+      </table>
+      <h3>Known Diagnostic</h3>
+      <table>
+        <tr><td>Blinking Lights</td><td>First 3 green output lights blinking — high salt condition suspected</td></tr>
+        <tr><td>Fix</td><td>Backwash + add fresh water to dilute to target</td></tr>
+        <tr><td>Power Center</td><td>Mounted in equipment room wall (insulation cutout)</td></tr>
+      </table>
+    </div>
+
+    <div class="eq-card" style="border-left-color:#f39c12">
+      <div class="eq-title">⚗️ Sand Filter</div>
+      <div class="eq-model">Sta-Rite T-300BP-2 Hi-Rate &nbsp; <span class="badge badge-green">Operational</span></div>
+      <table>
+        <tr><td>Model</td><td><span class="pn">T-300BP-2</span></td></tr>
+        <tr><td>Original Install</td><td>~2005</td></tr>
+        <tr><td>Surface Area</td><td>4.9 sq ft</td></tr>
+        <tr><td>Filter Rate</td><td>98 GPM max</td></tr>
+        <tr><td>Backwash Rate</td><td>20 GPM/sq ft</td></tr>
+        <tr><td>Max Pressure</td><td>50 PSI</td></tr>
+        <tr><td>Media</td><td><strong>Glass media</strong> · ~600 lb capacity · replaced ~2023 (was #20 silica sand)</td></tr>
+        <tr><td>Valve</td><td>Manual multiport (Filter/Backwash/Rinse/Waste/Recirc/Winterize)</td></tr>
+      </table>
+      <h3>Multiport Valve</h3>
+      <table>
+        <tr><td>Replaced</td><td>August 2025 — DIY</td></tr>
+        <tr><td>Part number</td><td><span class="pn">14971-TM-22-L</span></td></tr>
+        <tr><td>Description</td><td>Multiport Valve, Top Mount (includes O-ring & V-clamp)</td></tr>
+        <tr><td>Cost</td><td>$432.80</td></tr>
+        <tr><td>Manual</td><td>Sta-Rite Cristal-Flo S242 Rev B 6/28/06</td></tr>
+      </table>
+      <h3>Backwash Trigger</h3>
+      <table>
+        <tr><td>When to Backwash</td><td><strong>5–7 PSI above starting/clean pressure</strong> (per T-300BP-2 manual, p.7–8)</td></tr>
+      </table>
+    </div>
+
+    <div class="eq-card" style="border-left-color:#9b59b6">
+      <div class="eq-title">🛡️ Automatic Safety Cover</div>
+      <div class="eq-model">Electric track system · fabric replaced Jul 2025 &nbsp; <span class="badge badge-green">Current</span></div>
+      <table>
+        <tr><td>Size</td><td>18'1" × 43'</td></tr>
+        <tr><td>Current Fabric</td><td>Navy Blue (NBLUE) · <span class="pn">CA0020</span></td></tr>
+        <tr><td>Fabric Replaced</td><td>July 7, 2025 · Cover Care · Invoice #INV215969 · $4,370.61</td></tr>
+        <tr><td>Track System</td><td>Electric (installed May 2017 · Neptune remodel · Change Order #1 Item 3–4)</td></tr>
+        <tr><td>Original Cover</td><td>Electric system replaced hydraulic during 2017 remodel · $9,500 + $1,000 electrical</td></tr>
+      </table>
+      <h3>Old Hydraulic System</h3>
+      <table>
+        <tr><td>Status</td><td>Decommissioned — equipment still physically present in pool equipment room</td></tr>
+        <tr><td>Note</td><td>Original hydraulic cover system from ~2005 build · not connected · do not remove without evaluation</td></tr>
+      </table>
+      <h3>Maintenance Notes</h3>
+      <table>
+        <tr><td>Rope Lube</td><td>Monthly — silicone-based rope/track lubricant</td></tr>
+        <tr><td>Fabric Care</td><td>Cover Care cleaner or mild soap; rinse well</td></tr>
+        <tr><td>Contact</td><td>503-877-2277 · PO Box 1077 Westfield IN</td></tr>
+      </table>
+    </div>
+
+    <div class="eq-card" style="border-left-color:#e74c3c">
+      <div class="eq-title">⚡ Pool Subpanel</div>
+      <div class="eq-model">Cutler-Hammer / Eaton &nbsp; <span class="badge badge-yellow">Rust — Monitor</span></div>
+      <table>
+        <tr><td>Permit</td><td>280CNSE · Dept. Labor &amp; Industries</td></tr>
+        <tr><td>Condition</td><td>Significant surface rust/corrosion on enclosure</td></tr>
+        <tr><td>Recommendation</td><td>Have electrician evaluate — may need replacement</td></tr>
+      </table>
+      <h3>Breaker Labels</h3>
+      <table>
+        <tr><td>Left side</td><td>Bath Heater (×2), Bath Plugs, Water Heater, Pool Cover</td></tr>
+        <tr><td>Right side</td><td>Pool House Lights, Pool Cell/Light, Water Pump/Heater, Pool Heat, L.Pump, B.Pump</td></tr>
+      </table>
+    </div>
+
+    <div class="eq-card" style="border-left-color:#gray">
+      <div class="eq-title">🔧 Plumbing &amp; Valves</div>
+      <div class="eq-model">2" SCH 40 PVC &nbsp; <span class="badge badge-green">Operational</span></div>
+      <table>
+        <tr><td>Material</td><td>2" Schedule 40 PVC throughout</td></tr>
+        <tr><td>Main Drain</td><td>Ball valve — labeled "Main Drain"</td></tr>
+        <tr><td>N Skimmer</td><td>Ball valve — labeled "N Skimmer"</td></tr>
+        <tr><td>S Skimmer</td><td>Ball valve — labeled "S Skimmer"</td></tr>
+        <tr><td>Returns</td><td>Deep end + Shallow end return valves</td></tr>
+        <tr><td>CL valve</td><td>Leftmost valve in manifold (unlabeled function)</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 3: MAINTENANCE LOG
+════════════════════════════════════════════════════ -->
+<div id="tab-log" class="tab-pane">
+
+  <div class="toolbar">
+    <input type="text" id="log-search" placeholder="🔍  Search maintenance log..." oninput="filterLog()">
+    <select id="log-year" onchange="filterLog()">
+      <option value="">All Years</option>
+      <option value="2005">2005</option>
+      <option value="2017">2017</option>
+      <option value="2023">2023</option>
+      <option value="2024">2024</option>
+      <option value="2025">2025</option>
+      <option value="2026">2026</option>
+    </select>
+    <select id="log-cat" onchange="filterLog()">
+      <option value="">All Categories</option>
+      <option value="Construction">Construction</option>
+      <option value="Remodel">Remodel</option>
+      <option value="Heater">Heater</option>
+      <option value="Pump">Pump</option>
+      <option value="Salt/Chlorine">Salt/Chlorine</option>
+      <option value="Cover">Cover</option>
+      <option value="Filter">Filter</option>
+      <option value="Parts">Parts</option>
+    </select>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="log-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Cost</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="log-body">
+        <!-- rows injected by JS -->
+      </tbody>
+    </table>
+    <div id="log-empty" class="no-results" style="display:none">No matching records found.</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 4: EXPENSES
+════════════════════════════════════════════════════ -->
+<div id="tab-expenses" class="tab-pane">
+
+  <div class="card">
+    <div class="expense-year">
+      <h3>2017 <span class="year-total">$43,267.40</span></h3>
+      <div style="font-size:0.8rem;color:var(--gray);margin-bottom:10px">Neptune Swimming Pool Co. · Pool Remodel · Proposal by Kevin L (Oct 2016 proposal, May 2017 completion)</div>
+      <div class="exp-row">
+        <div class="exp-name">Pool Remodel — Base Contract
+          <small>Drain · replaster (natural white) · remove &amp; replace waterline tile &amp; brick coping (Neptune stock) · patch skimmers · startup · WA sales tax $1,908.52</small></div>
+        <div class="exp-amt">$26,694.52</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-name">Change Order #1 — Upgrades &amp; Auto Cover
+          <small>Casablanca Deco waterline tile upcharge ($1,123) · Ivory Travertine coping upcharge ($1,694) · Full auto cover system replacement — hydraulic to electric ($9,500) · Electrician wiring ($1,000) · 4 turtle mosaics GT7-5/10/18/24 ($1,671) · Step/bench 1" trim tile MK255 ($400) · WA sales tax 7.7% ($1,184.88)</small></div>
+        <div class="exp-amt">$16,572.88</div>
+      </div>
+    </div>
+
+    <div class="expense-year">
+      <h3>~2023 <span class="year-total">Unknown</span></h3>
+      <div class="exp-row">
+        <div class="exp-name">Filter Media Replacement — Sand → Glass Media
+          <small>Sta-Rite T-300BP-2 · ~600 lb glass media · exact date and cost not recorded</small></div>
+        <div class="exp-amt">TBD</div>
+      </div>
+    </div>
+
+    <div class="expense-year">
+      <h3>2024 <span class="year-total">$4,804.97</span></h3>
+      <div class="exp-row">
+        <div class="exp-name">Pentair IntelliChlor IC40 Salt System Installation
+          <small>Neptune Swimming Pool Co. · March 2024 · IC40 cell + power center + PVC + labor</small></div>
+        <div class="exp-amt">$2,704.97</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-name">Pentair SuperFlo VS 2.2HP Pump Installation
+          <small>Brett's Pool Service · Invoice #1181 · Aug 12, 2024</small></div>
+        <div class="exp-amt">$2,100.00</div>
+      </div>
+    </div>
+
+    <div class="expense-year">
+      <h3>2025 <span class="year-total">$4,888.10 <small style="font-weight:400;font-size:0.8rem">(+$0 out-of-pocket for Amazon parts)</small></span></h3>
+      <div class="exp-row">
+        <div class="exp-name">Multiport Valve Replacement — Sta-Rite T-300BP-2 (DIY)
+          <small>Part 14971-TM-22-L · Top Mount Multiport Valve · Self-installed Aug 2025 · per Cristal-Flo manual S242</small></div>
+        <div class="exp-amt">$432.80</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-name">Auto Safety Cover Replacement — Cover Care
+          <small>Invoice #INV215969 · 18'1"×43' Navy · Installed Jul 7, 2025 · Paid in full Jul 8, 2025</small></div>
+        <div class="exp-amt">$4,370.61</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-name">Pentair 42001-0053S Heater Thermistor
+          <small>Amazon Order #114-9403734-5625825 · Jul 21, 2025 · $25.90 + $16.16 S&amp;H + $3.57 tax</small></div>
+        <div class="exp-amt free">$0.00 <small style="color:var(--gray)">(rewards)</small></div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-name">Pentair 42001-0063S High Limit Switch
+          <small>Amazon Order #114-7938660-4803440 · Jul 21, 2025 · $36.00 + $3.06 tax</small></div>
+        <div class="exp-amt free">$0.00 <small style="color:var(--gray)">(rewards)</small></div>
+      </div>
+      <div class="exp-row" style="color:var(--gray);font-style:italic;font-size:0.8rem">
+        <div class="exp-name">Parts retail value (paid via rewards — no cash outlay)</div>
+        <div class="exp-amt" style="color:var(--gray)">($84.69)</div>
+      </div>
+    </div>
+
+    <div class="expense-year">
+      <h3>2026 <span class="year-total">TBD</span></h3>
+      <div class="exp-row">
+        <div class="exp-name">Heater Fuse Replacement
+          <small>Glass cartridge 250V slow-blow · exact cost minimal</small></div>
+        <div class="exp-amt">~$5</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-name">Pentair 42001-0107 Replacement Transformer
+          <small>40VA · Orientronic · spliced to original harness · May 2026</small></div>
+        <div class="exp-amt">TBD</div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-name">Pentair 42002-0007S Control Board — FIXED HEATER ✅
+          <small>MasterTemp / Max-E-Therm family · May/Jun 2026</small></div>
+        <div class="exp-amt">TBD</div>
+      </div>
+    </div>
+
+    <div class="grand-total">
+      <span>Total Confirmed Out-of-Pocket Spend</span>
+      <span>$52,960.78 + 2026 parts (TBD)</span>
+    </div>
+
+    <p style="font-size:0.78rem;color:var(--gray);margin-top:10px">
+      * 2017 total = base proposal ($26,694.52) + Change Order #1 ($16,572.88).<br>
+      * ~2023 filter media cost not recorded — update when found.<br>
+      * 2025 Amazon parts paid via rewards points — retail value $84.69, out-of-pocket $0.00.<br>
+      * 2026 transformer and control board costs TBD — update when receipts available.
+    </p>
+  </div>
+
+  <div class="note-box">
+    <strong>Energy Rates (as of Nov 2025):</strong> Electricity: $0.0879/kWh &nbsp;|&nbsp; Natural Gas: ~$1.24164/therm (base rate with customer charge and CCA credit applied)
+  </div>
+
+  <div class="card" style="margin-top:24px">
+    <h2>➕ Add New Expense</h2>
+    <p style="font-size:0.84rem;color:var(--gray);margin-bottom:16px">Entries are saved locally in your browser and persist between sessions. Open this file in the same browser to see them again.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div>
+        <label style="font-size:0.8rem;color:var(--gray);display:block;margin-bottom:4px">Date</label>
+        <input type="date" id="exp-date" style="width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;font-size:0.88rem">
+      </div>
+      <div>
+        <label style="font-size:0.8rem;color:var(--gray);display:block;margin-bottom:4px">Category</label>
+        <select id="exp-cat" style="width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;font-size:0.88rem;background:white">
+          <option>Heater</option><option>Pump</option><option>Salt/Chlorine</option>
+          <option>Cover</option><option>Filter</option><option>Parts</option>
+          <option>Service/Labor</option><option>Chemicals</option><option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:0.8rem;color:var(--gray);display:block;margin-bottom:4px">Description</label>
+        <input type="text" id="exp-desc" placeholder="e.g. Control board replacement" style="width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;font-size:0.88rem">
+      </div>
+      <div>
+        <label style="font-size:0.8rem;color:var(--gray);display:block;margin-bottom:4px">Amount ($)</label>
+        <input type="number" id="exp-amt" placeholder="0.00" step="0.01" style="width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;font-size:0.88rem">
+      </div>
+      <div style="grid-column:1/-1">
+        <label style="font-size:0.8rem;color:var(--gray);display:block;margin-bottom:4px">Notes (optional)</label>
+        <input type="text" id="exp-notes" placeholder="e.g. Amazon order #, vendor, invoice #" style="width:100%;padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;font-size:0.88rem">
+      </div>
+    </div>
+    <button onclick="addExpense()" style="background:var(--blue-mid);color:white;border:none;padding:10px 24px;border-radius:6px;font-size:0.9rem;font-weight:600;cursor:pointer">Save Expense</button>
+    <span id="exp-saved" style="display:none;color:var(--green);font-size:0.85rem;margin-left:12px;font-weight:600">✓ Saved!</span>
+
+    <div id="custom-expenses-section" style="display:none;margin-top:20px">
+      <h3 style="font-size:0.95rem;font-weight:700;color:var(--blue-dark);margin-bottom:12px">Your Logged Expenses</h3>
+      <table class="log-table" id="custom-exp-table">
+        <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
+        <tbody id="custom-exp-body"></tbody>
+      </table>
+      <div style="margin-top:12px;font-weight:700;color:var(--blue-dark);font-size:0.95rem">
+        Total logged: <span id="custom-exp-total" style="color:var(--blue-mid)">$0.00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 5: SETTINGS
+════════════════════════════════════════════════════ -->
+<div id="tab-settings" class="tab-pane">
+
+  <div class="card">
+    <h2>Pump Schedule — Current</h2>
+    <p style="font-size:0.85rem;color:var(--gray);margin-bottom:18px">Pentair SuperFlo VS 356289 · 3 schedule slots · total must = 24 hours · Slot 1 sets start time; Slots 2–3 follow sequentially</p>
+    <div class="schedule-grid">
+      <div class="sched-slot active-slot">
+        <div class="slot-num">Slot 1 — Start: 6:00 AM</div>
+        <div class="slot-rpm">3000</div>
+        <div class="slot-unit">RPM · 8 hours · ends 2:00 PM</div>
+        <div class="slot-detail">
+          <span>⚡ ~885 Watts</span>
+          <span>✅ Heater can run</span>
+          <span>✅ Salt cell produces chlorine</span>
+        </div>
+        <span class="rpm-tag rpm-ok">✓ Heater + Chlorinator</span>
+      </div>
+      <div class="sched-slot">
+        <div class="slot-num">Slot 2 — ~2:00 PM</div>
+        <div class="slot-rpm">1400</div>
+        <div class="slot-unit">RPM · 2 hours · ends 4:00 PM</div>
+        <div class="slot-detail">
+          <span>⚠️ Borderline for heater flow</span>
+          <span>⚠️ Borderline for salt cell</span>
+        </div>
+        <span class="rpm-tag rpm-warn">⚠ Borderline</span>
+      </div>
+      <div class="sched-slot">
+        <div class="slot-num">Slot 3 — ~4:00 PM</div>
+        <div class="slot-rpm">885</div>
+        <div class="slot-unit">RPM · 14 hours · ends 6:00 AM</div>
+        <div class="slot-detail">
+          <span>❌ Below heater min flow</span>
+          <span>❌ Likely below salt cell min</span>
+          <span>✅ Low-energy overnight circ.</span>
+        </div>
+        <span class="rpm-tag rpm-low">✗ Too Low for Heater</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pump Schedule — Research-Backed Recommendation ✅</h2>
+    <div class="note-box" style="margin-bottom:18px">
+      <strong>Research findings:</strong> Max-E-Therm 333 requires ≥30 GPM (Pentair manual) · IC40 requires ≥25 GPM (Pentair spec) · At 885 RPM your flow is ~5–12 GPM — <strong>neither heater nor IC40 works for 14 hrs/day on the current schedule.</strong><br>
+      <strong>Key insight:</strong> Use your safety cover every night. Vancouver WA summer nights average 57°F. With cover, pool loses only 1–2°F overnight. Without cover, 4–6°F. The cover is what makes 87°F by 3:30 PM reliably achievable — not a longer heating window.<br>
+      <strong>One-time test:</strong> Find your exact heater min RPM — reduce from 3,000 RPM in 100 RPM steps while heater is calling for heat. Note dropout point, add 300 RPM margin. Typical result: 1,800–2,500 RPM.
+    </div>
+    <div class="schedule-grid">
+      <div class="sched-slot active-slot">
+        <div class="slot-num">Slot 1 — Start: 6:00 AM</div>
+        <div class="slot-rpm">3000</div>
+        <div class="slot-unit">RPM · <strong>9 hours</strong> · ends 3:00 PM</div>
+        <div class="slot-detail">
+          <span>✅ Heater fires immediately (≥30 GPM)</span>
+          <span>✅ With cover: 87°F by ~8–10 AM</span>
+          <span>✅ Without cover: 87°F by ~Noon</span>
+          <span>✅ IC40 producing chlorine all morning</span>
+          <span>⚡ ~885W · 9 hrs = ~$0.70/day pump cost</span>
+        </div>
+        <span class="rpm-tag rpm-ok">✓ Heater + IC40 + Heat</span>
+      </div>
+      <div class="sched-slot active-slot">
+        <div class="slot-num">Slot 2 — 3:00 PM</div>
+        <div class="slot-rpm">2000</div>
+        <div class="slot-unit">RPM · <strong>5 hours</strong> · ends 8:00 PM</div>
+        <div class="slot-detail">
+          <span>✅ Covers full 3:30–8 PM swim window</span>
+          <span>✅ IC40 active (above 25 GPM)</span>
+          <span>⚠️ Test if heater activates at 2000 RPM</span>
+          <span>💡 If heater drops out, raise to 2200–2500</span>
+        </div>
+        <span class="rpm-tag rpm-ok">↑ from 1400 RPM — Test heater</span>
+      </div>
+      <div class="sched-slot active-slot">
+        <div class="slot-num">Slot 3 — 8:00 PM</div>
+        <div class="slot-rpm">1600</div>
+        <div class="slot-unit">RPM · <strong>10 hours</strong> · ends 6:00 AM</div>
+        <div class="slot-detail">
+          <span>✅ IC40 produces chlorine overnight</span>
+          <span>✅ Continuous sanitation 24/7</span>
+          <span>✅ Only ~200W · $0.18/day overnight</span>
+          <span>🔑 Close cover — retains heat for next day</span>
+        </div>
+        <span class="rpm-tag rpm-ok">↑↑ from 885 RPM — CRITICAL FIX</span>
+      </div>
+    </div>
+    <div style="background:#f0fff4;border:1px solid #86efac;border-radius:8px;padding:14px 16px;margin-top:16px;font-size:0.84rem">
+      <strong style="color:#166534">💰 Energy impact of change:</strong> Slot 3 upgrade (885→1600 RPM) adds ~$0.15/day = ~$4.50/month extra pump cost.
+      You gain: IC40 producing chlorine for 10 additional hours/day. This likely explains salt imbalance and over-reliance on manual shocking. Well worth it.<br><br>
+      <strong style="color:#166534">🌡️ Heat math:</strong> 325,000 effective BTU/hr ÷ 269,892 lbs of water = <strong>1.2°F rise per hour</strong>.
+      With cover closed nightly (pool at 85°F at 6 AM), you need only 2°F rise → 87°F by ~7:40 AM. Gas heater runs ~2 hrs vs 8+ hrs without the cover.
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h2>IntelliChlor IC40 Settings</h2>
+      <table style="width:100%;font-size:0.88rem;border-collapse:collapse">
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Target Salt Level</td><td style="font-weight:600">3,200 ppm</td></tr>
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Acceptable Range</td><td>2,700 – 3,900 ppm</td></tr>
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Current Status</td><td><span class="badge badge-yellow">High — ~6,400 ppm est.</span></td></tr>
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Output %</td><td>Adjust based on test kit; start conservative</td></tr>
+        <tr><td style="padding:7px 0;color:var(--gray)">Blinking lights</td><td>First 3 green lights blinking = diagnostic / high salt warning</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Water Chemistry Targets</h2>
+      <table style="width:100%;font-size:0.88rem;border-collapse:collapse">
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Free Chlorine</td><td style="font-weight:600">1 – 3 ppm</td></tr>
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">pH</td><td>7.4 – 7.6</td></tr>
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Total Alkalinity</td><td>80 – 120 ppm</td></tr>
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Cyanuric Acid (CYA)</td><td>70 – 80 ppm (saltwater)</td></tr>
+        <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Calcium Hardness</td><td>200 – 400 ppm</td></tr>
+        <tr><td style="padding:7px 0;color:var(--gray)">Salt</td><td>3,200 ppm target</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 6: ROUTINES
+════════════════════════════════════════════════════ -->
+<div id="tab-routines" class="tab-pane">
+
+  <p class="section-title">Maintenance Routines</p>
+
+  <div class="routine-grid">
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">📆</div>
+        <div>
+          <div class="r-title">Weekly Tasks</div>
+          <div class="r-freq">Every 5–7 days during season</div>
+        </div>
+      </div>
+      <ul>
+        <li>Test water chemistry (chlorine, pH, alkalinity, salt). Adjust as needed.</li>
+        <li>Empty skimmer baskets (North + South). Check pump strainer basket.</li>
+        <li>Brush pool walls and floor, especially steps and corners.</li>
+        <li>Skim surface debris if cover is off.</li>
+        <li>Check filter pressure gauge — backwash if 10 PSI above baseline.</li>
+        <li>Verify IC40 output lights are normal (solid green = good).</li>
+        <li>Confirm pump is running on correct schedule.</li>
+      </ul>
+    </div>
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">🗓️</div>
+        <div>
+          <div class="r-title">Monthly Tasks</div>
+          <div class="r-freq">Once per month during season</div>
+        </div>
+      </div>
+      <ul>
+        <li>Lubricate auto cover ropes/tracks with silicone-based rope lubricant (Cover Care recommends their specific lube or 303 Aerospace Protectant). Do NOT use petroleum-based lubes.</li>
+        <li>Inspect cover fabric for tears, debris buildup, or water pooling on top.</li>
+        <li>Clean cover fabric with Cover Care cleaner or mild soap; rinse thoroughly.</li>
+        <li>Check IntelliChlor IC40 salt cell for calcium scale buildup. Clean with diluted acid if needed.</li>
+        <li>Check pool water level — should be at mid-skimmer opening.</li>
+        <li>Inspect all visible PVC fittings, unions, and valve handles for leaks or wear.</li>
+        <li>Record filter baseline pressure after backwash for next month's comparison.</li>
+      </ul>
+    </div>
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">🌱</div>
+        <div>
+          <div class="r-title">Opening (Spring)</div>
+          <div class="r-freq">When temps consistently above 50°F</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Auto cover note:</strong> Your Cover Care cover stays on the pool — do not remove for season opening. Simply retract it and proceed.</li>
+        <li>Retract cover fully. Inspect fabric for tears, debris pockets, or standing water.</li>
+        <li>Fill pool to mid-skimmer level.</li>
+        <li>Open all supply/return valves: main drain, N skimmer, S skimmer, deep end return, shallow end return.</li>
+        <li>Prime pump and restart. Check for leaks at all unions and fittings.</li>
+        <li>Set filter valve to Rinse for 1 min, then switch to Filter mode. Record starting pressure.</li>
+        <li>Test and balance water chemistry before starting salt cell.</li>
+        <li>Test salt level — if high, add fresh water before starting IC40.</li>
+        <li>Start IC40 at low output (~40–50%). Adjust after testing chlorine level.</li>
+        <li>Light heater; verify display, no error codes. Let pool reach temp gradually.</li>
+        <li>Set pump schedule for season (see Settings tab).</li>
+        <li>Inspect subpanel for worsening corrosion.</li>
+      </ul>
+    </div>
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">🍂</div>
+        <div>
+          <div class="r-title">Closing (Fall)</div>
+          <div class="r-freq">When temps regularly below 60°F</div>
+        </div>
+      </div>
+      <ul>
+        <li>Shock pool to 10 ppm chlorine; allow to drop before closing.</li>
+        <li>Add winterizing algaecide and stain/scale inhibitor.</li>
+        <li>Turn IC40 off. Remove and inspect salt cell — clean scale if present.</li>
+        <li>Set pump to Waste setting, lower water level below skimmers and return jets.</li>
+        <li>Blow out all plumbing lines with a shop vac or blower; plug returns.</li>
+        <li>Turn off heater via front panel; then kill breaker.</li>
+        <li>Turn off IC40 power center breaker.</li>
+        <li>Close all supply-side valves (skimmers, main drain).</li>
+        <li>Install winter plugs in skimmers.</li>
+        <li>Pull cover over pool and secure.</li>
+        <li>Leave pump in a protected state — do not drain pump if winterizing properly.</li>
+      </ul>
+    </div>
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">⬛</div>
+        <div>
+          <div class="r-title">Backwash Procedure</div>
+          <div class="r-freq">When pressure rises 5–7 PSI above baseline (per T-300BP-2 manual)</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Finding your baseline pressure:</strong> Right after a fresh backwash + rinse, with the pump running at 3,000 RPM and valve on FILTER, read the gauge. Write that number on a piece of tape stuck to the filter. That's your baseline (typically 8–15 PSI for a clean sand filter). <strong>Backwash when it reads baseline + 5 to 7 PSI</strong> (per T-300BP-2 manual).</li>
+        <li>Turn pump OFF.</li>
+        <li>Set multiport valve to BACKWASH.</li>
+        <li>Turn pump ON. Run 2–3 minutes until discharge runs clear in sight glass.</li>
+        <li>Turn pump OFF.</li>
+        <li>Set valve to RINSE. Run pump 1 minute.</li>
+        <li>Turn pump OFF.</li>
+        <li>Set valve back to FILTER. Restart pump.</li>
+        <li>Read gauge and write down new clean baseline — always record at 3,000 RPM for consistency.</li>
+        <li>Note: Backwashing also helps dilute high salt concentration — refill with fresh water each time.</li>
+      </ul>
+    </div>
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">🔥</div>
+        <div>
+          <div class="r-title">Heater Startup Checklist</div>
+          <div class="r-freq">Beginning of each season / after service</div>
+        </div>
+      </div>
+      <ul>
+        <li>Confirm pump is running at ≥3000 RPM (adequate flow for heater).</li>
+        <li>Open heater gas shutoff valve if closed for winter.</li>
+        <li>Ensure internal service switch (inside heater) is ON.</li>
+        <li>Set thermostat to desired temp — heater should light within 30–60 sec.</li>
+        <li>Verify display shows water temp (not error code). Watch for first reading.</li>
+        <li>Listen for ignition click, blower spin-up, and burner ignition.</li>
+        <li>After 5 min, verify display temp is climbing slowly.</li>
+        <li>If no display/no LEDs: check fuse, then transformer output (should be ~25VAC), then trace 24V path to control board.</li>
+      </ul>
+    </div>
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">🧹</div>
+        <div>
+          <div class="r-title">Auto Cover Care</div>
+          <div class="r-freq">Monthly + as needed</div>
+        </div>
+      </div>
+      <ul>
+        <li><strong>What lube to use:</strong> Cover Care recommends their proprietary rope/track lubricant (ask them: 503-877-2277) or a <strong>silicone-based spray</strong> (e.g. 303 Aerospace Protectant, or any silicone rope/cable spray). Do NOT use WD-40 (it degrades the rope over time), petroleum-based lubes, or grease — they attract grit and accelerate wear.</li>
+        <li><strong>How to lube the ropes — step by step:</strong> (1) Retract cover fully to expose full rope length. (2) Spray silicone lube directly onto the rope as you run a cloth along the entire length on both sides — top and bottom of the rope. (3) Operate the cover open and close once to work the lube into the guides. (4) Repeat on any exposed rope on the opposite side. The rope runs through guide channels — the lube on the rope will coat the channel interior as it travels. You don't need to spray directly into the channel crevice, though a light spray into the guide opening helps.</li>
+        <li><strong>Pool contamination risk:</strong> Minimal. Silicone spray used sparingly on the rope is not a water treatment concern. Avoid soaking — a light coat is all you need. If any excess drips into the pool, it will dissipate without issue at the quantities used.</li>
+        <li><strong>Track/guide lubrication:</strong> Same session — lightly spray the guide track edges where rope contacts them. Wipe off excess.</li>
+        <li><strong>Fabric cleaning:</strong> Rinse debris with garden hose. For dirt/stains use Cover Care cleaner or mild soap (no bleach). Rinse thoroughly. The Navy Blue fabric can fade if exposed to harsh chemicals.</li>
+        <li><strong>Water on cover:</strong> Remove standing water with a submersible cover pump — excess weight strains the rope and motor mechanism significantly.</li>
+        <li><strong>Annual inspection:</strong> Check rope end fittings, crimps, and anchor attachment points for fraying or wear. Cover Care: 503-877-2277.</li>
+      </ul>
+    </div>
+
+    <div class="routine-card">
+      <div class="r-header">
+        <div class="r-icon">🧪</div>
+        <div>
+          <div class="r-title">Salt Level Correction</div>
+          <div class="r-freq">Active issue — dilute now</div>
+        </div>
+      </div>
+      <ul>
+        <li>Current status: salt approximately 2× target (~6,400 ppm vs. 3,200 ppm target).</li>
+        <li>Each backwash removes some pool water (diluting salt). Refill with fresh water after each backwash.</li>
+        <li>Alternatively: drain 10–15% of pool volume via Waste setting, then refill with fresh water.</li>
+        <li>Test salt level after each dilution cycle.</li>
+        <li>Do not run IC40 at high output until salt is back in range (2,700–3,900 ppm).</li>
+        <li>Once in range, set IC40 output to ~50% and test free chlorine after 24 hrs to dial in.</li>
+        <li>IC40 blinking lights should clear once salt is in normal range.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 7: KNOWLEDGE BASE
+════════════════════════════════════════════════════ -->
+<div id="tab-kb" class="tab-pane">
+
+  <p class="section-title">Knowledge Base — Tests, Procedures &amp; Research</p>
+
+  <!-- KB ARTICLE 1 -->
+  <div class="card" style="border-left:5px solid #e74c3c">
+    <h2>🔥 KB-1: Finding Your Heater's Minimum RPM</h2>
+    <p style="font-size:0.88rem;color:var(--gray);margin-bottom:14px">Do this once at the start of each season. Takes about 20 minutes. Results may change slightly year to year as filter media ages or plumbing changes.</p>
+
+    <h3>Why This Matters</h3>
+    <p style="font-size:0.88rem;line-height:1.65;margin-bottom:12px">The Max-E-Therm 333 uses a water pressure switch (part 42001-0060S) to detect flow. When flow drops below ~30 GPM, that switch opens and the heater cuts out — no error code, it just stops. The exact RPM where this happens on <em>your</em> system depends on pipe length, number of elbows, filter pressure, and valve positions. No manual can give you your specific number — you have to measure it.</p>
+
+    <h3>Step-by-Step Test</h3>
+    <div style="background:#f8faff;border-radius:8px;padding:16px 18px;font-size:0.86rem;line-height:1.7">
+      <strong>Prerequisites:</strong> Pool is full, all valves open in normal operating position, filter is clean (backwash first if pressure is elevated).<br><br>
+      <strong>1.</strong> Set heater thermostat to a temperature <em>above</em> current pool temp so it will call for heat.<br>
+      <strong>2.</strong> Manually set pump to 3,000 RPM. Confirm heater fires (display shows SP = set point, then water temp climbing).<br>
+      <strong>3.</strong> Reduce pump speed to 2,800 RPM. Wait 60 seconds. Confirm heater is still running.<br>
+      <strong>4.</strong> Drop 100 RPM at a time, waiting 60 seconds at each step: 2,600 → 2,400 → 2,200 → 2,000 → 1,800...<br>
+      <strong>5.</strong> Note the RPM where the heater <em>stops firing</em> or gives a flow-related error (E01, pressure switch fault). That's the dropout point.<br>
+      <strong>6.</strong> <strong>Add 300 RPM margin</strong> to the dropout point. That's your safe minimum for heating.<br><br>
+      <em>Example: Heater drops out at 1,700 RPM → your safe minimum is 2,000 RPM.</em>
+    </div>
+
+    <h3>Record Your Result</h3>
+    <table style="width:100%;font-size:0.88rem;border-collapse:collapse;margin-top:8px">
+      <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray);width:50%">Dropout RPM (heater stops)</td><td style="font-weight:600" id="kb-heater-dropout">Not yet tested — record here</td></tr>
+      <tr><td style="padding:7px 0;color:var(--gray)">Safe minimum RPM (+300 margin)</td><td style="font-weight:600" id="kb-heater-min">Not yet tested</td></tr>
+    </table>
+
+    <h3>What to Do With the Result</h3>
+    <p style="font-size:0.88rem;line-height:1.65">Update Slot 2 in your pump schedule so it runs at or above your safe minimum whenever you want the heater available during the swim window. If your minimum is higher than 2,000 RPM, raise Slot 2 accordingly.</p>
+  </div>
+
+  <!-- KB ARTICLE 2 -->
+  <div class="card" style="border-left:5px solid #2ecc71">
+    <h2>🧪 KB-2: Finding Your IC40's Minimum RPM</h2>
+    <p style="font-size:0.88rem;color:var(--gray);margin-bottom:14px">The IC40 won't produce chlorine if flow is below 25 GPM. The flow indicator light tells you exactly when you cross that threshold.</p>
+
+    <h3>Why This Matters</h3>
+    <p style="font-size:0.88rem;line-height:1.65;margin-bottom:12px">Your current Slot 3 at 885 RPM is almost certainly delivering less than 10 GPM — the IC40 is not making any chlorine for those 14 hours. Forum data from Trouble Free Pool (the most trusted independent pool chemistry community) shows IC40 flow thresholds range from 1,100 to 2,300 RPM depending on the system. You need to find yours so you can set Slot 3 exactly right — not too low (no chlorine) and not higher than necessary (wastes energy).</p>
+
+    <h3>Reading the IC40 Lights</h3>
+    <div style="background:#f8faff;border-radius:8px;padding:14px 16px;font-size:0.85rem;margin-bottom:12px">
+      <strong>Flow light (small green light near "FLOW"):</strong><br>
+      • Green = adequate flow (≥25 GPM) → IC40 is producing chlorine<br>
+      • Red/off = low flow → IC40 is NOT producing chlorine<br><br>
+      <strong>Output lights (the % bars):</strong> Show what percentage output the cell is set to. These only matter if the flow light is green.
+    </div>
+
+    <h3>Step-by-Step Test</h3>
+    <div style="background:#f8faff;border-radius:8px;padding:16px 18px;font-size:0.86rem;line-height:1.7">
+      <strong>1.</strong> Set pump to 3,000 RPM. Confirm IC40 flow light is green.<br>
+      <strong>2.</strong> Reduce pump speed by 100 RPM every 60 seconds: 2,800 → 2,600 → 2,200 → 2,000 → 1,800 → 1,600 → 1,400...<br>
+      <strong>3.</strong> Watch the IC40 flow light. Note the RPM where it turns <em>red or off</em>. That's the dropout point.<br>
+      <strong>4.</strong> <strong>Add 200 RPM margin.</strong> That's your safe overnight minimum for Slot 3.<br><br>
+      <em>Example: Flow light goes red at 1,200 RPM → safe minimum is 1,400 RPM for Slot 3.</em>
+    </div>
+
+    <h3>Record Your Result</h3>
+    <table style="width:100%;font-size:0.88rem;border-collapse:collapse;margin-top:8px">
+      <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray);width:50%">IC40 flow dropout RPM</td><td style="font-weight:600">Not yet tested — record here</td></tr>
+      <tr><td style="padding:7px 0;color:var(--gray)">Safe minimum RPM (+200 margin)</td><td style="font-weight:600">Not yet tested</td></tr>
+    </table>
+
+    <div class="note-box" style="margin-top:14px">
+      <strong>Current situation:</strong> 885 RPM in Slot 3 is almost certainly below the IC40 minimum. You're running 14 hours/day with no chlorine production. This is the most likely root cause of the elevated salt readings and water balance issues — the system was compensating by running IC40 higher during the 8 hours it <em>was</em> active, which can stress the cell.
+    </div>
+  </div>
+
+  <!-- KB ARTICLE 3 -->
+  <div class="card" style="border-left:5px solid #f39c12">
+    <h2>⚗️ KB-3: Filter Baseline Pressure — What It Is and How to Use It</h2>
+
+    <h3>What "Baseline Pressure" Means</h3>
+    <p style="font-size:0.88rem;line-height:1.65;margin-bottom:12px">Your sand filter has a pressure gauge on top. When the filter is <em>clean</em> (right after a backwash), the gauge shows your baseline — the resistance of clean sand, clean plumbing, and pump speed combined. As debris accumulates in the sand over days/weeks, it restricts flow and pressure rises. When it's risen 10 PSI above baseline, it's time to backwash.</p>
+
+    <h3>Why You Must Always Measure at the Same RPM</h3>
+    <p style="font-size:0.88rem;line-height:1.65;margin-bottom:12px">Pressure changes with pump speed. At 3,000 RPM you might see 12 PSI clean. At 1,400 RPM you'd see maybe 4 PSI. If you measure baseline at one speed and check it later at another, the comparison is meaningless. <strong>Always read the gauge at 3,000 RPM.</strong></p>
+
+    <h3>How to Establish Your Baseline</h3>
+    <div style="background:#f8faff;border-radius:8px;padding:16px 18px;font-size:0.86rem;line-height:1.7">
+      <strong>1.</strong> Do a complete backwash + rinse (see Routines tab for procedure).<br>
+      <strong>2.</strong> Set valve to FILTER. Start pump at 3,000 RPM.<br>
+      <strong>3.</strong> Let it run 2–3 minutes to stabilize.<br>
+      <strong>4.</strong> Read the pressure gauge. Write that number on a piece of blue painter's tape and stick it to the filter tank.<br>
+      <strong>5.</strong> From now on, backwash whenever the gauge reads <strong>baseline + 5 to 7 PSI</strong> at 3,000 RPM. This is per the T-300BP-2 manual (pages 7–8).<br><br>
+      <em>Example: Clean baseline = 11 PSI → backwash when it hits 16–18 PSI.</em>
+    </div>
+
+    <h3>Record Your Baseline</h3>
+    <table style="width:100%;font-size:0.88rem;border-collapse:collapse;margin-top:8px">
+      <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray);width:50%">Clean baseline pressure (at 3,000 RPM)</td><td style="font-weight:600">Not yet recorded — measure after next backwash</td></tr>
+      <tr><td style="padding:7px 0;color:var(--gray)">Backwash trigger pressure (baseline + 10)</td><td style="font-weight:600">—</td></tr>
+    </table>
+
+    <h3>What If Baseline Keeps Rising Season to Season?</h3>
+    <p style="font-size:0.88rem;line-height:1.65;margin-top:10px">If your clean baseline after backwash creeps up year after year (say, from 11 PSI to 16 PSI), the sand itself is getting compacted or channeled and may need to be replaced. The Sta-Rite T-300BP-2 holds 600 lbs of #20 silica sand — typically lasts 5–7 years.</p>
+  </div>
+
+  <!-- KB ARTICLE 4 -->
+  <div class="card" style="border-left:5px solid #9b59b6">
+    <h2>🛡️ KB-4: Auto Cover Rope Lubrication — Complete Guide</h2>
+
+    <h3>What Product to Use</h3>
+    <div style="background:#f8faff;border-radius:8px;padding:14px 16px;font-size:0.85rem;margin-bottom:14px">
+      <strong>✅ Use:</strong> Silicone-based spray lubricant. Best options:<br>
+      • <strong>303 Aerospace Protectant</strong> (widely available, Amazon, Home Depot) — also protects the fabric UV<br>
+      • <strong>Cover Care proprietary rope lubricant</strong> — call 503-877-2277 to order<br>
+      • Any generic <strong>silicone spray lubricant</strong> (e.g. WD-40 Specialist Silicone, Blaster Silicone)<br><br>
+      <strong>❌ Do NOT use:</strong> Standard WD-40 (petroleum-based, degrades rope fibers over time), grease, motor oil, cooking spray, or anything thick/petroleum. These attract grit, clog the guides, and can stain the fabric.
+    </div>
+
+    <h3>Step-by-Step Procedure (Monthly)</h3>
+    <div style="background:#f8faff;border-radius:8px;padding:16px 18px;font-size:0.86rem;line-height:1.8">
+      <strong>1. Clear debris first.</strong> Make sure there are no leaves, sticks, or debris sitting on or near the guide tracks. Operating the cover over debris damages the rope and guides.<br>
+      <strong>2. Retract the cover fully.</strong> This exposes the full length of rope on the open side.<br>
+      <strong>3. Apply lube to the rope.</strong> Hold a rag in one hand. Spray silicone lube onto the rope and wipe along its entire length — both the top and underside of the rope. Work from the reel end toward the far end. You don't need to soak it; a thin even coat is all you need.<br>
+      <strong>4. Spray the guide track openings.</strong> Lightly spray into the guide channel where the rope enters at both ends of the pool. A 1–2 second burst is enough.<br>
+      <strong>5. Extend and retract the cover once.</strong> This works the lube through the full length of the guide channels as the rope travels through them. You'll hear it become noticeably quieter if the rope was dry.<br>
+      <strong>6. Repeat on the opposite rope side</strong> if your cover has rope access on both sides.<br>
+      <strong>7. Check pool water.</strong> Any silicone overspray that reached the water is negligible — it won't affect chemistry at the quantities used.
+    </div>
+
+    <h3>Frequency &amp; Warning Signs</h3>
+    <table style="width:100%;font-size:0.88rem;border-collapse:collapse;margin-top:8px">
+      <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray);width:40%">Normal maintenance</td><td>Once per month during swim season</td></tr>
+      <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Cover squeaks or jerks</td><td>Lube immediately — rope is running dry</td></tr>
+      <tr style="border-bottom:1px solid #f1f5f9"><td style="padding:7px 0;color:var(--gray)">Motor sounds strained</td><td>Lube + check for debris in guides</td></tr>
+      <tr><td style="padding:7px 0;color:var(--gray)">Annual check</td><td>Inspect rope end fittings and anchor points for fraying or corrosion</td></tr>
+    </table>
+  </div>
+
+  <!-- KB ARTICLE 5 -->
+  <div class="card" style="border-left:5px solid #0077B6">
+    <h2>📚 KB-5: Research Sources for the Pump Schedule Recommendation</h2>
+    <p style="font-size:0.88rem;color:var(--gray);margin-bottom:16px">Here's every source behind the recommended schedule, what each one actually says, and why it applies to your setup — so you're not just trusting a recommendation blindly.</p>
+
+    <div style="margin-bottom:22px">
+      <div style="font-weight:700;font-size:0.95rem;color:var(--blue-dark);margin-bottom:6px">
+        1. Pentair/Sta-Rite Official Manual — Max-E-Therm Heater
+        <a href="https://www.pentair.com/content/dam/extranet/nam/pentair-pool/residential/heaters/max-e-therm/manuals/max-e-therm-manual-english.pdf" target="_blank" style="font-size:0.78rem;font-weight:400;margin-left:8px">[PDF ↗]</a>
+      </div>
+      <p style="font-size:0.86rem;line-height:1.65"><strong>What it says:</strong> Minimum water flow rate for the heater is 30 GPM. Below that, the pressure switch won't close and the heater will not fire. Maximum is 120 GPM.<br>
+      <strong>Why it matters for you:</strong> This is the manufacturer's own spec for your exact heater model. At 885 RPM (Slot 3) and even 1,400 RPM (Slot 2), your pump is almost certainly delivering less than 30 GPM on a typical 2" PVC residential system. This is not opinion — it's the physical threshold your hardware requires. The heater literally cannot run in Slots 2 and 3 as currently programmed.</p>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="font-weight:700;font-size:0.95rem;color:var(--blue-dark);margin-bottom:6px">
+        2. Trouble Free Pool Forum — IC40 Minimum Flow
+        <a href="https://www.troublefreepool.com/threads/minimum-pump-rpm-to-turn-pentair-intellichlor-flow-light-green.249646/" target="_blank" style="font-size:0.78rem;font-weight:400;margin-left:8px">[Thread ↗]</a>
+      </div>
+      <p style="font-size:0.86rem;line-height:1.65"><strong>What it says:</strong> The official IC40 spec is 25 GPM minimum. But the RPM required to hit 25 GPM on a variable speed pump ranges from 1,100 to 2,300 RPM depending on the pool — pipe length, number of elbows, filter resistance, and head pressure all affect it. Forum members have measured it on their own systems.<br>
+      <strong>Why it matters for you:</strong> Trouble Free Pool (TFP) is the most respected independent pool chemistry/equipment community, run by certified pool operators and chemists. This thread confirms that there's no single RPM answer — it's system-specific. The 1,600 RPM in Slot 3 of the recommended schedule is a conservative starting point; the KB-2 test will refine it to your exact system.<br>
+      <strong>The honest caveat:</strong> Your system might need 1,200 RPM or it might need 1,900. The 1,600 RPM recommendation is based on what's typical for 2" SCH 40 PVC with a sand filter. Do the test.</p>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="font-weight:700;font-size:0.95rem;color:var(--blue-dark);margin-bottom:6px">
+        3. Ask the Pool Guy — VS Pump + Salt Cell + Heater Not Working
+        <a href="https://askthepoolguy.com/i-have-a-variable-speed-pump-and-my-salt-cell-and-heater-dont-work/" target="_blank" style="font-size:0.78rem;font-weight:400;margin-left:8px">[Article ↗]</a>
+      </div>
+      <p style="font-size:0.86rem;line-height:1.65"><strong>What it says:</strong> This article addresses exactly your scenario. The author (a pool service professional) explains that lower VS pump speeds won't trigger the flow switch in the salt cell or heater. He quotes the same 25 GPM minimum from the Pentair Mastertemp manual (same hardware family as your Max-E-Therm) and advises running at "speed 3" (higher speed) to operate them.<br>
+      <strong>Why it matters:</strong> Independent confirmation from a professional that low RPM is the direct cause of heater and salt cell not operating. This isn't theoretical — it's the most common support question he gets from variable speed pump owners.</p>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="font-weight:700;font-size:0.95rem;color:var(--blue-dark);margin-bottom:6px">
+        4. Swimming Pool Steve — How to Program a Pentair SuperFlo VS
+        <a href="https://www.swimmingpoolsteve.com/pages/program-superflo.html" target="_blank" style="font-size:0.78rem;font-weight:400;margin-left:8px">[Article ↗]</a>
+      </div>
+      <p style="font-size:0.86rem;line-height:1.65"><strong>What it says:</strong> A professional pool builder with 20M+ YouTube views documents exactly how to program the SuperFlo VS. His recommended framework: high speed for a few hours (heater/salt), medium speed for peripheral devices, low speed for overnight filtration — all summing to 24 hours. His example: 3,000 RPM / 2 hrs → 1,200 RPM / 18 hrs → 2,000 RPM / 4 hrs.<br>
+      <strong>Why it matters:</strong> Structural confirmation of the 3-tier schedule approach. His example differs from the recommendation here because his pool doesn't need to reach temperature by 3:30 PM — his high-speed window is shorter and placed at 2 AM for off-peak rates. Your situation prioritizes morning heating over rate optimization, which is why Slot 1 is 9 hours starting at 6 AM instead of 2 hours at 2 AM.<br>
+      <strong>The trade-off Steve highlights:</strong> Running high speed for fewer hours at off-peak rates saves more money on electricity. For you, grid rates are flat (no time-of-use pricing confirmed), so heating comfort takes priority over electrical cost optimization.</p>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="font-weight:700;font-size:0.95rem;color:var(--blue-dark);margin-bottom:6px">
+        5. Heat-Up Math — Physics Calculation (Verifiable)
+      </div>
+      <p style="font-size:0.86rem;line-height:1.65"><strong>The formula:</strong> °F rise per hour = Effective BTU/hr ÷ (Pool gallons × 8.33 lbs/gal)<br>
+      <strong>Your numbers:</strong> 333,000 BTU × 97.6% efficiency = 325,008 effective BTU/hr. Pool weight = 32,400 × 8.33 = 269,892 lbs.<br>
+      <strong>Result:</strong> 325,008 ÷ 269,892 = <strong>1.2°F per hour</strong> in ideal conditions.<br>
+      <strong>With real-world heat loss:</strong> On a 70°F Vancouver summer day, a pool loses roughly 0.1–0.2°F/hr to the air while being heated, giving a net ~1.0°F/hr rise.<br>
+      <strong>The 8.33 lbs/gal figure:</strong> This is the weight of water at pool temperatures — a universal constant used in all pool heating calculations. You can verify this with any pool heater sizing calculator (Pool Warehouse, InyoPools, Calculator Academy — they all use the same formula).<br>
+      <strong>What this means practically:</strong> If your pool is at 85°F at 6 AM (with cover used overnight), you need 2°F rise → heater runs ~2 hours → pool at 87°F by ~8 AM. You don't need to heat until 3:30 PM — the cover is the real variable.</p>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div style="font-weight:700;font-size:0.95rem;color:var(--blue-dark);margin-bottom:6px">
+        6. U.S. Dept. of Energy — Managing Pool Temperature for Energy Efficiency
+        <a href="https://www.energy.gov/energysaver/managing-swimming-pool-temperature-energy-efficiency" target="_blank" style="font-size:0.78rem;font-weight:400;margin-left:8px">[DOE ↗]</a>
+      </div>
+      <p style="font-size:0.86rem;line-height:1.65"><strong>What it says:</strong> 70% of pool heat loss occurs at the surface through evaporation. Pool covers can reduce heat loss by 50–95%. Each degree of temperature setback saves 10–30% in heating costs.<br>
+      <strong>Why it matters:</strong> This is the DOE — the most authoritative source on energy efficiency. The numbers confirm that your Cover Care safety cover is the single most impactful piece of equipment for hitting 87°F efficiently. Without it, your heater would need to run 4–6× longer each morning to compensate for overnight surface evaporation loss. The cover is not optional to the heating strategy — it's foundational to it.</p>
+    </div>
+
+    <div class="note-box">
+      <strong>Bottom line on the schedule confidence level:</strong> The minimum flow specs (sources 1–3) are manufacturer-confirmed and not debatable. The heat math (source 5) is basic physics. The schedule structure (source 4) is from an established professional. The cover importance (source 6) is from the DOE. The one thing that genuinely requires your specific testing is the exact RPM numbers for your system — which is why KB-1 and KB-2 exist. The schedule works; the RPM values are starting points you should verify.
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 8: WATER TESTS
+════════════════════════════════════════════════════ -->
+<div id="tab-watertests" class="tab-pane">
+
+  <p class="section-title">🧪 Water Test Results</p>
+
+  <div id="wt-container"><!-- rendered by JS --></div>
+
+</div>
+
+</main>
+
+<script>
+// ── TAB SWITCHER ──
+function showTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (event) event.currentTarget.classList.add('active');
+}
+
+// ── MAINTENANCE LOG DATA ──
+const logData = [
+  { date:'2005', year:'2005', cat:'Construction', desc:'Pool originally constructed',
+    detail:'18 × 40 ft in-ground pool · original heater (Sta-Rite Max-E-Therm 333) · original hydraulic auto cover system. Estimated based on homeowner history.', cost:'N/A', status:'Complete' },
+  { date:'2017-05', year:'2017', cat:'Remodel', desc:'Major pool remodel — Neptune Swimming Pool Co.',
+    detail:'Proposal by Kevin L · Oct 2016 proposal · May 2017 completion. Base: drain, replaster (natural white), replace waterline tile (Casablanca Deco) & coping (Ivory Travertine), patch skimmers, startup. Change Order #1: turtle mosaics (GT7-5/10/18/24), step trim tile, full auto cover system replacement (hydraulic→electric), electrician wiring.', cost:'$43,267.40', status:'Complete' },
+  { date:'~2023', year:'2023', cat:'Filter', desc:'Filter media replaced — sand → glass media',
+    detail:'Sta-Rite T-300BP-2 · ~600 lb capacity · upgraded from #20 silica sand to glass media. Exact date and cost not recorded.', cost:'TBD', status:'Complete' },
+  { date:'2024-03-09', year:'2024', cat:'Salt/Chlorine', desc:'Pentair IntelliChlor IC40 salt system installed',
+    detail:'Neptune Swimming Pool Co. · IC40 cell ($1,285) + power center ($709.25) + PVC ($65) + labor ($450) + tax. Proposal #111.', cost:'$2,704.97', status:'Complete' },
+  { date:'2024-08-12', year:'2024', cat:'Pump', desc:'Pentair SuperFlo VS 2.2HP pump installed',
+    detail:'Brett\'s Pool Service · Invoice #1181 · Model 356289 · Paid by credit card.', cost:'$2,100.00', status:'Complete' },
+  { date:'2025-08', year:'2025', cat:'Filter', desc:'Multiport valve replaced — Sta-Rite T-300BP-2 (DIY)',
+    detail:'Part 14971-TM-22-L · Top Mount Multiport Valve for T-300BP-2 · includes O-ring & V-clamp · Self-installed Aug 2025 · per Cristal-Flo manual S242 Rev B', cost:'$432.80', status:'Complete' },
+  { date:'2025-06-18', year:'2025', cat:'Cover', desc:'Auto safety cover — quote accepted, deposit paid',
+    detail:'Cover Care LLC · Quote #SO202634-50101 · 18\'1"×43\' Navy Blue · 50% deposit = $2,151.08. Chris Benson signature 6/18/2025.', cost:'$2,151.08', status:'Deposit Paid' },
+  { date:'2025-07-07', year:'2025', cat:'Cover', desc:'Auto safety cover replacement installed',
+    detail:'Cover Care · Install date Jul 7, 2025 · Invoice #INV215969 · Sales Order SO207300 (Replacement) · Paid in full via credit card.', cost:'$4,370.61', status:'Complete' },
+  { date:'2025-07-21', year:'2025', cat:'Heater', desc:'Heater thermistor ordered — resolve false 126°F reading',
+    detail:'Pentair 42001-0053S · Amazon #114-9403734-5625825 · $25.90 + $16.16 S&H + $3.57 tax = $45.63 retail. Paid via rewards points.', cost:'$0.00*', status:'Complete' },
+  { date:'2025-07-21', year:'2025', cat:'Heater', desc:'Heater high-limit switch ordered',
+    detail:'Pentair 42001-0063S · Amazon #114-7938660-4803440 · $36.00 + $3.06 tax = $39.06 retail. Paid via rewards points. Ordered preventively while heater open.', cost:'$0.00*', status:'Complete' },
+  { date:'2025-07', year:'2025', cat:'Heater', desc:'Thermistor replaced — false 126°F reading resolved',
+    detail:'Removed front panel (4 screws). Replaced 42001-0053S thermistor. Also installed 42001-0063S high-limit switch. Heater returned to normal operation.', cost:'—', status:'Complete' },
+  { date:'2026-05', year:'2026', cat:'Heater', desc:'Heater dead — no display, no LEDs, no startup',
+    detail:'First startup of 2026 season. Breaker ON, pump running, internal service switch ON. Completely dead.', cost:'—', status:'Resolved' },
+  { date:'2026-05', year:'2026', cat:'Parts', desc:'Heater fuse replaced',
+    detail:'Glass cartridge 250V slow-blow fuse swapped. Visually looked fine. No change to heater state.', cost:'~$5', status:'No Effect' },
+  { date:'2026-05', year:'2026', cat:'Heater', desc:'Incoming power confirmed via multimeter',
+    detail:'~270VAC measured across transformer primary (white-orange). Breaker and incoming power confirmed functional. Problem downstream.', cost:'—', status:'Diagnostic' },
+  { date:'2026-05', year:'2026', cat:'Heater', desc:'Transformer replaced — Pentair 42001-0107',
+    detail:'Original 50VA (Hartland Controls) removed. Replaced with 40VA Orientronic unit (same PN). Connector style differed — wires cut and spliced using butt connectors. Mapping: White→White, Black→Black, Orange→Brown, Yellow→Yellow, Yellow/Green→Blue. Secondary output confirmed ~25VAC.', cost:'TBD', status:'Complete' },
+  { date:'2026-05-06', year:'2026', cat:'Heater', desc:'Control board replaced — heater fixed ✅',
+    detail:'Pentair 42002-0007S control board. Despite good transformer output, board was dead (no LEDs, no response). Board replacement restored full heater operation.', cost:'TBD', status:'✅ Fixed' },
+];
+
+function renderLog(data) {
+  const tbody = document.getElementById('log-body');
+  const empty = document.getElementById('log-empty');
+  if (data.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  const statusColor = {
+    'Complete':'badge-green','Diagnostic':'badge-blue','Deposit Paid':'badge-yellow',
+    'Resolved':'badge-green','No Effect':'badge-gray','✅ Fixed':'badge-green'
+  };
+  tbody.innerHTML = data.map(r => `
+    <tr>
+      <td class="date">${r.date}</td>
+      <td><span class="badge badge-blue" style="font-size:0.72rem">${r.cat}</span></td>
+      <td class="desc">${r.desc}<small>${r.detail}</small></td>
+      <td class="cost">${r.cost}</td>
+      <td><span class="badge ${statusColor[r.status]||'badge-gray'}" style="font-size:0.72rem">${r.status}</span></td>
+    </tr>`).join('');
+}
+
+function filterLog() {
+  const q    = document.getElementById('log-search').value.toLowerCase();
+  const year = document.getElementById('log-year').value;
+  const cat  = document.getElementById('log-cat').value;
+  const filtered = logData.filter(r => {
+    const text = (r.desc + r.detail + r.cat + r.date).toLowerCase();
+    return (!q || text.includes(q)) &&
+           (!year || r.year === year) &&
+           (!cat  || r.cat === cat);
+  });
+  renderLog(filtered);
+}
+
+// Initial render
+renderLog(logData);
+
+// ── EXPENSE ENTRY (localStorage) ──
+function loadCustomExpenses() {
+  try { return JSON.parse(localStorage.getItem('poolExpenses') || '[]'); }
+  catch(e) { return []; }
+}
+function saveCustomExpenses(data) {
+  localStorage.setItem('poolExpenses', JSON.stringify(data));
+}
+function renderCustomExpenses() {
+  const data = loadCustomExpenses();
+  const tbody = document.getElementById('custom-exp-body');
+  const section = document.getElementById('custom-expenses-section');
+  const totalEl = document.getElementById('custom-exp-total');
+  if (!data.length) { section.style.display = 'none'; return; }
+  section.style.display = 'block';
+  let total = 0;
+  tbody.innerHTML = data.map((e, i) => {
+    total += parseFloat(e.amt) || 0;
+    return `<tr>
+      <td class="date">${e.date}</td>
+      <td><span class="badge badge-blue" style="font-size:0.72rem">${e.cat}</span></td>
+      <td class="desc">${e.desc}<small>${e.notes||''}</small></td>
+      <td class="cost">$${parseFloat(e.amt).toFixed(2)}</td>
+      <td><button onclick="deleteExpense(${i})" style="background:none;border:none;color:#e74c3c;cursor:pointer;font-size:0.85rem">✕</button></td>
+    </tr>`;
+  }).join('');
+  totalEl.textContent = '$' + total.toFixed(2);
+}
+function addExpense() {
+  const date = document.getElementById('exp-date').value;
+  const cat  = document.getElementById('exp-cat').value;
+  const desc = document.getElementById('exp-desc').value.trim();
+  const amt  = document.getElementById('exp-amt').value;
+  const notes= document.getElementById('exp-notes').value.trim();
+  if (!date || !desc || !amt) { alert('Please fill in Date, Description, and Amount.'); return; }
+  const data = loadCustomExpenses();
+  data.push({ date, cat, desc, amt, notes });
+  data.sort((a,b) => a.date < b.date ? 1 : -1);
+  saveCustomExpenses(data);
+  renderCustomExpenses();
+  document.getElementById('exp-date').value = '';
+  document.getElementById('exp-desc').value = '';
+  document.getElementById('exp-amt').value = '';
+  document.getElementById('exp-notes').value = '';
+  const saved = document.getElementById('exp-saved');
+  saved.style.display = 'inline';
+  setTimeout(() => saved.style.display = 'none', 2500);
+}
+function deleteExpense(i) {
+  if (!confirm('Delete this expense?')) return;
+  const data = loadCustomExpenses();
+  data.splice(i, 1);
+  saveCustomExpenses(data);
+  renderCustomExpenses();
+}
+// Load on startup
+renderCustomExpenses();
+
+// ══════════════════════════════════════════════════════
+// WATER TESTS
+// To add a new test: append an object to waterTests array.
+// Each test has: date, lab, analyst, notes (optional), params array.
+// Each param: name, value, unit, idealMin, idealMax,
+//             yellowLow (optional), yellowHigh (optional),
+//             note (optional string shown when out of range)
+// ══════════════════════════════════════════════════════
+
+const waterTests = [
+  {
+    date:     "May 30, 2026",
+    isoDate:  "2026-05-30",
+    lab:      "Haven Spa Pool & Hearth – Vancouver",
+    analyst:  "Kirk Neil",
+    notes:    "4 lbs shock recommended (written on report). Treatment rec: REGAL Metal Out Concentrate (1 gal). Do not shock for 48 hrs after Metal Out.",
+    params: [
+      { name:"Free Chlorine",    value:0.4,  unit:"PPM", idealMin:2,   idealMax:4,   yellowLow:1,    yellowHigh:5,   note:"Very low — shock needed" },
+      { name:"Total Chlorine",   value:1.1,  unit:"PPM", idealMin:2,   idealMax:4,   yellowLow:1,    yellowHigh:5,   note:"Below ideal" },
+      { name:"Combined Chlorine",value:0.7,  unit:"PPM", idealMin:0,   idealMax:0.2, yellowLow:null, yellowHigh:0.5, note:"High — indicates chloramines" },
+      { name:"pH",               value:7.8,  unit:"",    idealMin:7.4, idealMax:7.6, yellowLow:7.2,  yellowHigh:7.8, note:"Slightly high" },
+      { name:"Total Alkalinity", value:119,  unit:"PPM", idealMin:80,  idealMax:120, yellowLow:70,   yellowHigh:140, note:null },
+      { name:"Calcium Hardness", value:399,  unit:"PPM", idealMin:250, idealMax:400, yellowLow:200,  yellowHigh:450, note:null },
+      { name:"Phosphate",        value:545,  unit:"PPB", idealMin:0,   idealMax:250, yellowLow:null, yellowHigh:400, note:"High — inhibits chlorine" },
+      { name:"Salt",             value:3331, unit:"PPM", idealMin:3000,idealMax:5000,yellowLow:2700, yellowHigh:5500,note:null },
+      { name:"Iron",             value:0.1,  unit:"PPM", idealMin:0,   idealMax:0.25,yellowLow:null, yellowHigh:0.35,note:null },
+      { name:"Copper",           value:0.3,  unit:"PPM", idealMin:0,   idealMax:0.25,yellowLow:null, yellowHigh:0.35,note:"Slightly high" },
+      { name:"Stabilizer (CYA)", value:5,    unit:"PPM", idealMin:50,  idealMax:70,  yellowLow:30,   yellowHigh:90,  note:"Very low — add CYA" },
+    ]
+  }
+  // ← add future tests here (newest first recommended)
+];
+
+function rateParam(p) {
+  const v = p.value;
+  const inIdeal = v >= p.idealMin && v <= p.idealMax;
+  if (inIdeal) return "green";
+  const yLow  = p.yellowLow  != null ? p.yellowLow  : p.idealMin;
+  const yHigh = p.yellowHigh != null ? p.yellowHigh : p.idealMax;
+  const inYellow = v >= yLow && v <= yHigh;
+  return inYellow ? "yellow" : "red";
+}
+
+function overallRating(params) {
+  const ratings = params.map(rateParam);
+  if (ratings.includes("red"))    return "red";
+  if (ratings.includes("yellow")) return "yellow";
+  return "green";
+}
+
+function overallLabel(r) {
+  return { red:"Issues Found", yellow:"Minor Issues", green:"All Good" }[r];
+}
+
+function renderWaterTests() {
+  const container = document.getElementById("wt-container");
+  if (!container) return;
+  if (!waterTests.length) {
+    container.innerHTML = '<p style="color:var(--gray);padding:20px">No water tests recorded yet.</p>';
+    return;
+  }
+  container.innerHTML = waterTests.map(test => {
+    const overall = overallRating(test.params);
+    const dotClass = `wt-dot wt-dot-${overall}`;
+    const paramCards = test.params.map(p => {
+      const cls = rateParam(p);
+      const idealStr = p.idealMin === 0 && p.idealMax === 0.2
+        ? `Ideal: 0 ${p.unit}`
+        : `Ideal: ${p.idealMin}–${p.idealMax}${p.unit ? ' '+p.unit : ''}`;
+      const noteHtml = (cls !== 'green' && p.note)
+        ? `<div class="wt-param-note">${p.note}</div>` : '';
+      return `
+        <div class="wt-param ${cls}">
+          <div class="wt-param-name">${p.name}</div>
+          <div class="wt-param-value">${p.value}<span class="wt-param-unit">${p.unit}</span></div>
+          <div class="wt-param-ideal">${idealStr}</div>
+          ${noteHtml}
+        </div>`;
+    }).join('');
+    const notesHtml = test.notes
+      ? `<div class="wt-notes-card"><strong>📋 Notes / Recommendations</strong>${test.notes}</div>` : '';
+    return `
+      <div class="wt-test-block">
+        <div class="wt-header">
+          <div>
+            <div class="wt-date">${test.date}</div>
+            <div class="wt-meta">${test.lab}${test.analyst ? ' · Analyst: '+test.analyst : ''}</div>
+          </div>
+          <div class="wt-overall">
+            <span class="wt-overall-label">Overall</span>
+            <span class="${dotClass}"></span>
+            <span class="badge badge-${overall === 'green' ? 'green' : overall === 'yellow' ? 'yellow' : 'red'}">${overallLabel(overall)}</span>
+          </div>
+        </div>
+        <div class="wt-grid">${paramCards}</div>
+        ${notesHtml}
+      </div>`;
+  }).join('<hr style="border:none;border-top:2px solid var(--pale);margin:28px 0">');
+}
+
+renderWaterTests();
+</script>
+
+</body>
+</html>
